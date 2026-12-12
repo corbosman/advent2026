@@ -8,11 +8,24 @@ use nom_locate::{LocatedSpan, position};
 
 type Span<'a> = LocatedSpan<&'a str>;
 
-pub fn get_trees(input: Span) -> IResult<Span, (HashSet<IVec2>, i32, i32)> {
+pub fn get_trees(
+    input: Span,
+) -> IResult<Span, (HashSet<IVec2>, i32, i32)> {
     let height: i32 = input.lines().count() as i32;
-    let width: i32 = input.lines().map(|line| line.len() as i32).max().unwrap_or(0);
-    let (input, rows) = separated_list1(line_ending, many0(cell)).parse(input)?;
-    let trees = rows.iter().flatten().flatten().copied().collect::<HashSet<IVec2>>();
+    let width: i32 = input
+        .lines()
+        .map(|line| line.len() as i32)
+        .max()
+        .unwrap_or(0);
+    let (input, rows) =
+        separated_list1(line_ending, many0(cell))
+            .parse(input)?;
+    let trees = rows
+        .iter()
+        .flatten()
+        .flatten()
+        .copied()
+        .collect::<HashSet<IVec2>>();
     Ok((input, (trees, width - 1, height - 1)))
 }
 
@@ -30,7 +43,8 @@ fn cell(input: Span) -> IResult<Span, Option<IVec2>> {
 #[tracing::instrument]
 pub fn process(input: &str) -> crate::Result<String> {
     let mut count = 0;
-    let (_, (map, _, _)) = get_trees(Span::new(input)).unwrap();
+    let (_, (map, _, _)) =
+        get_trees(Span::new(input)).unwrap();
 
     // get 2 trees, create an edge. Then check if the opposite edge exists.
     for &tree1 in &map {
@@ -48,11 +62,16 @@ pub fn process(input: &str) -> crate::Result<String> {
             let tree4 = tree2 + rot;
 
             // do these exist, then we have a square
-            if !map.contains(&tree3) || !map.contains(&tree4) {
+            if !map.contains(&tree3)
+                || !map.contains(&tree4)
+            {
                 continue;
             }
 
-            let top_left = [tree1, tree2, tree3, tree4].into_iter().min_by_key(|corner| (corner.y, corner.x)).unwrap();
+            let top_left = [tree1, tree2, tree3, tree4]
+                .into_iter()
+                .min_by_key(|corner| (corner.y, corner.x))
+                .unwrap();
             if top_left == tree1 {
                 count += 1;
             }

@@ -1,6 +1,7 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use glam::IVec2;
+use itertools::Itertools;
 use nom::character::complete::{line_ending, none_of};
 use nom::multi::{many0, separated_list1};
 use nom::{IResult, Parser};
@@ -30,15 +31,20 @@ fn cell(input: Span) -> IResult<Span, Option<IVec2>> {
 #[tracing::instrument]
 pub fn process(input: &str) -> crate::Result<String> {
     let mut count = 0;
-    let (_, (map, width, height)) = get_trees(Span::new(input)).unwrap();
+    let (_, (map, _, _)) = get_trees(Span::new(input)).unwrap();
 
-    for &tree in &map {
-        let max_side = (width - tree.x).min(height - tree.y);
-        for side in 1..=max_side {
-            let right = tree + IVec2::new(side, 0);
-            let down = tree + IVec2::new(0, side);
-            let diag = tree + IVec2::new(side, side);
-            if map.contains(&right) && map.contains(&down) && map.contains(&diag) {
+    let mut by_row: HashMap<i32, Vec<i32>> = HashMap::new();
+    for tree in &map {
+        by_row.entry(tree.y).or_default().push(tree.x);
+    }
+
+    for (&y, xs) in &by_row {
+        for [x1, x2] in xs.iter().copied().array_combinations() {
+            let side = (x1 - x2).abs();
+            let x = x1.min(x2);
+            if map.contains(&IVec2::new(x, y + side))
+                && map.contains(&IVec2::new(x + side, y + side))
+            {
                 count += 1;
             }
         }
