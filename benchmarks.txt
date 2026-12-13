@@ -1,15 +1,19 @@
 day_01_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
-├─ part1      53.16 µs      │ 115.6 µs      │ 62.49 µs      │ 61.49 µs      │ 100     │ 100
-╰─ part2      52.74 µs      │ 60.33 µs      │ 54.83 µs      │ 54.91 µs      │ 100     │ 100
+├─ part1      34.04 µs      │ 76.33 µs      │ 35.83 µs      │ 37.11 µs      │ 100     │ 100
+╰─ part2      34.2 µs       │ 60.58 µs      │ 36.18 µs      │ 36.64 µs      │ 100     │ 100
 
 day_02_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
-├─ part1      1.02 µs       │ 2.317 µs      │ 1.041 µs      │ 1.051 µs      │ 100     │ 800
-╰─ part2      5.583 µs      │ 14.54 µs      │ 5.749 µs      │ 6.09 µs       │ 100     │ 100
+├─ part1      671.6 ns      │ 1.114 µs      │ 692.5 ns      │ 698.4 ns      │ 100     │ 800
+╰─ part2      3.54 µs       │ 8.416 µs      │ 3.666 µs      │ 3.739 µs      │ 100     │ 100
 
 day_03_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
-├─ part1      553.1 µs      │ 1.206 ms      │ 660.8 µs      │ 710.7 µs      │ 100     │ 100
-╰─ part2      20.71 ms      │ 26.15 ms      │ 23.23 ms      │ 23.29 ms      │ 100     │ 100
+├─ part1      553.1 µs      │ 791.4 µs      │ 589.8 µs      │ 594.3 µs      │ 100     │ 100
+╰─ part2      21.47 ms      │ 32.38 ms      │ 23.31 ms      │ 23.39 ms      │ 100     │ 100
 
 day_04_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
-├─ part1      265.7 µs      │ 550.4 µs      │ 309.5 µs      │ 324.6 µs      │ 100     │ 100
-╰─ part2      994.1 µs      │ 1.325 ms      │ 1.021 ms      │ 1.038 ms      │ 100     │ 100
+├─ part1      233.1 µs      │ 328.9 µs      │ 254.8 µs      │ 257.3 µs      │ 100     │ 100
+╰─ part2      1 ms          │ 1.144 ms      │ 1.022 ms      │ 1.027 ms      │ 100     │ 100
+
+day_05_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      8.29 µs       │ 54.58 µs      │ 8.916 µs      │ 10.01 µs      │ 100     │ 100
+╰─ part2      2.512 ms      │ 4.161 ms      │ 2.654 ms      │ 2.731 ms      │ 100     │ 100
